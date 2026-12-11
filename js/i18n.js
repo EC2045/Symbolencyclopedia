@@ -1,6 +1,6 @@
 (() => {
   const STORAGE_KEY = "symbolencyclopedia-language";
-  const supportedLanguages = ["ja", "ja-easy", "ja-old", "en", "zh", "eo", "shellvail"];
+  const supportedLanguages = ["ja", "ja-easy", "ja-old", "en", "zh","fake_zh" ,"eo", "shellvail"];
   const isShellvail = language => language === "shellvail";
   const WRITING_KEY = "symbolencyclopedia-shellvail-writing";
   // Migrate the old language choices without losing the selected presentation.
