@@ -1,6 +1,6 @@
 (() => {
   const STORAGE_KEY = "symbolencyclopedia-language";
-  const supportedLanguages = ["ja", "ja-easy", "ja-old", "en", "zh","fake_zh" ,"eo", "shellvail"];
+  const supportedLanguages = ["ja", "ja-easy", "ja-old", "en", "zh", "fake_zh", "eo", "shellvail", "ar", "zh-Hans", "zh-Hant", "ko", "es"];
   const isShellvail = language => language === "shellvail";
   const WRITING_KEY = "symbolencyclopedia-shellvail-writing";
   // Migrate the old language choices without losing the selected presentation.
@@ -69,15 +69,13 @@
   const USER_SELECTED_KEY = "symbolencyclopedia-language-manual";
   const AUTO_SELECTED_KEY = "symbolencyclopedia-language-auto";
   function detectBrowserLanguage() {
-    const preferences = navigator.languages?.length ? navigator.languages : [navigator.language || "ja"];
-    for (const preference of preferences) {
-      const base = String(preference).toLowerCase().split("-")[0];
-      if (base === "ja") return "ja";
-      if (base === "en") return "en";
-      if (base === "zh") return "zh";
-      if (base === "eo") return "eo";
+    for (const preference of navigator.languages || [navigator.language]) {
+      const locale = String(preference).toLowerCase();
+      const base = locale.split('-')[0];
+      const key = base === 'zh' ? (/^zh-(?:hant|tw|hk|mo)(?:-|$)/.test(locale) ? 'zh-Hant' : 'zh-Hans') : base;
+      if (supportedLanguages.includes(key)) return key;
     }
-    return "ja";
+    return 'ja';
   }
   const currentLanguage = () => {
     const saved = localStorage.getItem(STORAGE_KEY);
@@ -103,7 +101,7 @@
     span.classList.toggle("shellvail-script", shellText && currentWriting() === "rtl");
     span.classList.toggle("shellvail-latin", shellText && currentWriting() === "latn");
     span.lang = shellText ? languagePresentation[currentWriting()].lang : (isShellvail(language) ? "ja" : document.documentElement.lang);
-    span.dir = shellText ? languagePresentation[currentWriting()].dir : "ltr";
+    span.dir = shellText ? languagePresentation[currentWriting()].dir : (language === "ar" ? "rtl" : "ltr");
   }
 
   function translateTextNode(node, language) {
@@ -172,7 +170,7 @@
     if (writingSetting) writingSetting.style.display = isShellvail(chosen) ? "" : "none";
     if (writingSelect) writingSelect.value = currentWriting();
     document.documentElement.lang = presentation?.lang || (chosen.startsWith("ja-") ? "ja" : chosen);
-    document.documentElement.dir = presentation?.dir || "ltr";
+    document.documentElement.dir = presentation?.dir || (chosen === "ar" ? "rtl" : "ltr");
     document.documentElement.dataset.language = chosen;
     if (langSelect) langSelect.value = chosen;
     const namingSetting = document.getElementById("polished-name-setting");
