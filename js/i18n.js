@@ -1,10 +1,11 @@
 (() => {
   const STORAGE_KEY = "symbolencyclopedia-language";
-  const supportedLanguages = ["ja", "ja-easy", "ja-old", "en", "zh", "fake_zh", "eo", "shellvail", "ar", "zh-Hans", "zh-Hant", "ko", "es"];
+  const supportedLanguages = ["ja", "ja-easy", "ja-old", "en", "fake_zh", "eo", "shellvail", "ar", "zh-Hans", "zh-Hant", "ko", "es"];
   const isShellvail = language => language === "shellvail";
   const WRITING_KEY = "symbolencyclopedia-shellvail-writing";
   // Migrate the old language choices without losing the selected presentation.
   const legacyShellvail = localStorage.getItem(STORAGE_KEY);
+  if (legacyShellvail === "zh") localStorage.setItem(STORAGE_KEY, "zh-Hans");
   if (legacyShellvail === "shellvail-latn" || legacyShellvail === "shellvail-rtl") {
     if (!localStorage.getItem(WRITING_KEY)) {
       localStorage.setItem(WRITING_KEY, legacyShellvail === "shellvail-rtl" ? "rtl" : "latn");
