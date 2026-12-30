@@ -483,6 +483,47 @@ BIBはデジタルへ強い嫌悪感を持ち、 肉体と意識は紐づけら�
 @locale=en_US
 
 # Tired Exclamation variant
-疲感嘆符（亜種）=Tired Exclamation (Variant)
+疲感嘆符（亜種）=Weary Mark (Variant)
 疲感嘆符の派生亜種。疲れを表す別の形。=A variant of the Tired Exclamation: another form expressing fatigue.
 疲感嘆符から派生した亜種。原種と同じく、とても疲れた気持ちを表す。=A variant of the Tired Exclamation. Like the original, it expresses feeling very tired.
+
+# Symbol names: evocative display names, keyed by the Japanese source.
+句点和疑問符=Assertive Query
+句点和疑問符（亜種）=Assertive Query (Variant)
+句点和感嘆符=Finality Mark
+句点和感嘆符（亜種）=Finality Mark (Variant)
+疲感嘆符=Weary Mark
+感嘆謝符=Gratitude Mark
+読点和疑問符=Continuative Query
+読点和感嘆符=Run-On Exclamation
+超疑問符=Abyssal Query
+超疑問符（亜種）=Abyssal Query (Variant)
+二重否符=Affirmation Mark
+似煮符=Simmer Mark
+俯瞰符=Detached Observer
+不完全疑問符=No-Reply Query
+ハイパーピリオド=Terminal Mark
+不透明疑問符=Hazy Query
+検閲符=Redaction Seal
+真実 of 鍵=Key to Truth
+ベタクラメーション=Slow-Burn Exclamation
+PCの究極権利=Root Access Mark
+デジタル バーンアウト=Social Exhaustion
+ゼット サンド=Thought Loop
+アット：β=Forever Beta
+多層疑問符=Recursive Query
+破裂感嘆符=Outburst Mark
+迷宮疑問符=Labyrinthine Query
+静寂感嘆符=Silent Awe
+断片疑問符=Broken Query
+共鳴感嘆符=Shared Awe
+透過疑問符=Piercing Query
+束縛感嘆符=Frozen Exclamation
+浸透疑問符=Seeping Doubt
+閃光感嘆符=Flash of Insight
+忘却疑問符=Fading Query
+反響感嘆符=Echo Mark
+未完疑問符=Unasked Query
+極小感嘆符=Faint Exclamation
+無限疑問符=Endless Question
+不完全超立方体=Fractured Hypercube
